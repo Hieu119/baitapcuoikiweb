@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <title>Hiếu Store - Hỗ trợ công nghệ</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+   <nav>
+  <div class="nav-inner">
+ 
+<img src="img/logo.png" class="logo" width="100px"> 
+    <!-- Menu: dùng <ul><li><a> là chuẩn semantic HTML cho navigation -->
+    <ul class="nav-links">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="products.html">Sản phẩm</a></li>
+      <li><a href="labs.html">Lab thực hành</a></li>
+      <li><a href="contact.html">Liên hệ</a></li>
+    </ul>
+ 
+    <!-- Icon bên phải: dùng Font Awesome thay vì vẽ SVG thủ công
+         Cú pháp: <i class="fa-[loại] fa-[tên-icon]"></i>
+         fa-solid = icon đặc | fa-regular = icon nét mảnh -->
+    <div class="nav-actions">
+      <a href="#" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="#" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+      <a href="#" class="icon-btn">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge">3</span> <!-- Badge số lượng giỏ hàng -->
+      </a>
+    </div>
+ 
+  </div>
+</nav>
+ 
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section class="hero">
+ 
+  <!-- Glow nền: dùng class chung .glow, modifier .glow-cyan/.glow-red cho màu/vị trí
+       Thay vì tạo 2 div với CSS riêng biệt hoàn toàn -->
+  <div class="glow glow-cyan"></div>
+  <div class="glow glow-red"></div>
+ 
+  <!-- Nội dung chữ bên trái -->
+  <div class="hero-content">
+ 
+    <!-- Tag nhỏ phía trên tiêu đề (chấm nhấp nháy được tạo bằng CSS ::before) -->
+    <div class="hero-tag">🔥 Mới ra mắt 2025</div>
+ 
+    <!-- <em> bao "đỉnh cao" để CSS tô màu + vẽ gạch dưới animate -->
+    <h1>Công nghệ<br/><em>đỉnh cao</em><br/>tầm tay bạn</h1>
+ 
+    <p>Khám phá hàng nghìn sản phẩm công nghệ chính hãng — laptop, điện thoại, phụ kiện cao cấp với giá tốt nhất thị trường.</p>
+ 
+    <!-- 2 nút: .btn là base, .btn-primary/.btn-ghost là modifier -->
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">Mua sắm ngay <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#" class="btn btn-ghost">Xem danh mục</a>
+    </div>
+ 
+    <!-- 3 số thống kê -->
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">12K+</span><span class="stat-lbl">Sản phẩm</span></div>
+      <div class="stat-item"><span class="stat-num">98%</span><span class="stat-lbl">Hài lòng</span></div>
+      <div class="stat-item"><span class="stat-num">50+</span><span class="stat-lbl">Thương hiệu</span></div>
+    </div>
+ 
+  </div>
+ 
+  <!-- Hình trang trí: 3 div.ring dùng :nth-child trong CSS để phân biệt
+       Không cần class ring1/ring2/ring3 riêng → code gọn hơn -->
+  <div class="hero-device">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <!-- Icon laptop từ Font Awesome thay vì emoji -->
+    <div class="device-core"><i class="fa-solid fa-laptop"></i></div>
+  </div>
+ 
+</section>
+ 
+<!-- ============================================================
+     BRANDS – Dải thương hiệu
+============================================================ -->
+<div class="brands">
+  <span class="brands-lbl">Thương hiệu</span>
+  <div class="brands-list">
+    <span class="brand-item">APPLE</span>
+    <span class="brand-item">SAMSUNG</span>
+    <span class="brand-item">SONY</span>
+    <span class="brand-item">LOGITECH</span>
+    <span class="brand-item">DELL</span>
+    <span class="brand-item">ASUS</span>
+    <span class="brand-item">XIAOMI</span>
+    <span class="brand-item">LENOVO</span>
+  </div>
+</div>
+ 
+<!-- ============================================================
+     CATEGORIES – Danh mục sản phẩm
+     class="fade-in": JS theo dõi, thêm .visible khi cuộn tới
+============================================================ -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div>
+      <div class="section-lbl">Danh mục</div>
+      <h2 class="section-title">Khám phá theo loại</h2>
+    </div>
+    <a href="#" class="view-all">Tất cả danh mục <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ 
+  <!-- 5 card danh mục: dùng <a> để click được, icon Font Awesome thay emoji -->
+  <div class="cat-grid">
+    <a href="#" class="cat-card">
+      <i class="fa-solid fa-laptop"></i>
+      <span class="cat-name">Laptop</span>
+      <span class="cat-count">248 sản phẩm</span>
+    </a>
+    <a href="#" class="cat-card">
+      <i class="fa-solid fa-mobile-screen"></i>
+      <span class="cat-name">Điện thoại</span>
+      <span class="cat-count">512 sản phẩm</span>
+    </a>
+    <a href="#" class="cat-card">
+      <i class="fa-solid fa-headphones"></i>
+      <span class="cat-name">Tai nghe</span>
+      <span class="cat-count">186 sản phẩm</span>
+    </a>
+    <a href="#" class="cat-card">
+      <i class="fa-solid fa-keyboard"></i>
+      <span class="cat-name">Bàn phím</span>
+      <span class="cat-count">94 sản phẩm</span>
+    </a>
+    <a href="#" class="cat-card">
+      <i class="fa-solid fa-desktop"></i>
+      <span class="cat-name">Màn hình</span>
+      <span class="cat-count">137 sản phẩm</span>
+    </a>
+  </div>
+</section>
+ 
+<!-- ============================================================
+     SẢN PHẨM BÁN CHẠY
+============================================================ -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div>
+      <div class="section-lbl">Nổi bật</div>
+      <h2 class="section-title">Sản phẩm bán chạy</h2>
+    </div>
+    <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ 
+  <div class="prod-grid">
+ 
+    <!-- ── CẤU TRÚC 1 CARD SẢN PHẨM (lặp lại cho mỗi sản phẩm) ──
+         .prod-card
+           .prod-img        ← Ô ảnh (emoji + badge + nút tim)
+           .prod-info       ← Ô thông tin (brand, tên, sao, giá, nút) -->
+ 
+    <div class="prod-card">
+      <div class="prod-img">
+        💻
+        <!-- Badge: .new/.sale/.hot thay đổi màu qua CSS modifier -->
+        <span class="prod-badge new">Mới</span>
+        <!-- Nút tim: JS toggle .active và đổi icon fa-regular ↔ fa-solid -->
+        <button class="wish-btn"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Apple</div>
+        <div class="prod-name">MacBook Air M3 13"</div>
+        <!-- 5 sao: fa-solid fa-star = sao đặc (vàng) | fa-regular fa-star = sao rỗng -->
+        <div class="prod-rating">
+          <div class="stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="rating-cnt">(342)</span>
+        </div>
+        <div class="prod-footer">
+          <div class="price-box">
+            <span class="price">28.990.000₫</span>
+            <span class="price-old">31.990.000₫</span> <!-- Giá cũ: CSS gạch ngang -->
+          </div>
+          <button class="cart-btn">+ Giỏ</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="prod-card">
+      <div class="prod-img">📱<span class="prod-badge hot">Hot</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info">
+        <div class="prod-brand">Samsung</div>
+        <div class="prod-name">Galaxy S25 Ultra 256GB</div>
+        <div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span class="rating-cnt">(891)</span></div>
+        <div class="prod-footer"><div class="price-box"><span class="price">31.490.000₫</span><span class="price-old">33.990.000₫</span></div><button class="cart-btn">+ Giỏ</button></div>
+      </div>
+    </div>
+ 
+    <div class="prod-card">
+      <div class="prod-img">🎧<span class="prod-badge sale">-20%</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info">
+        <div class="prod-brand">Sony</div>
+        <div class="prod-name">WH-1000XM5 Noise Cancel</div>
+        <!-- fa-regular fa-star = sao rỗng → sao thứ 5 chưa tô -->
+        <div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><span class="rating-cnt">(1.2K)</span></div>
+        <div class="prod-footer"><div class="price-box"><span class="price">7.190.000₫</span><span class="price-old">8.990.000₫</span></div><button class="cart-btn">+ Giỏ</button></div>
+      </div>
+    </div>
+ 
+    <div class="prod-card">
+      <div class="prod-img">🖥️<span class="prod-badge new">Mới</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info">
+        <div class="prod-brand">LG</div>
+        <div class="prod-name">UltraGear 27" 4K 144Hz</div>
+        <div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span class="rating-cnt">(457)</span></div>
+        <div class="prod-footer"><div class="price-box"><span class="price">12.490.000₫</span><span class="price-old">14.500.000₫</span></div><button class="cart-btn">+ Giỏ</button></div>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ============================================================
+     PROMO BANNER – Flash Sale + đồng hồ đếm ngược
+============================================================ -->
+<div class="promo fade-in">
+  <div>
+    <span class="promo-tag"><i class="fa-solid fa-bolt"></i> Flash Sale</span>
+    <h2 class="promo-title">Giảm đến <span>50%</span> toàn bộ phụ kiện gaming</h2>
+    <p class="promo-sub">Chỉ trong hôm nay — Số lượng có hạn!</p>
+ 
+    <!-- id="h","m","s": JS dùng getElementById để cập nhật số đếm ngược -->
+    <div class="countdown">
+      <div class="count-unit"><span class="count-num" id="h">08</span><span class="count-lbl">Giờ</span></div>
+      <div class="count-unit"><span class="count-num" id="m">42</span><span class="count-lbl">Phút</span></div>
+      <div class="count-unit"><span class="count-num" id="s">17</span><span class="count-lbl">Giây</span></div>
+    </div>
+ 
+    <a href="#" class="btn btn-primary" style="margin-top:26px">Xem ngay <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+ 
+  <!-- Icon gamepad Font Awesome thay vì emoji -->
+  <div class="promo-icon">
+    <i class="fa-solid fa-gamepad" style="color:var(--accent);opacity:.25;font-size:9rem;"></i>
+  </div>
+</div>
+ 
+<!-- ============================================================
+     HÀNG MỚI VỀ — dùng lại .prod-grid và .prod-card
+============================================================ -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div>
+      <div class="section-lbl">Mới nhất</div>
+      <h2 class="section-title">Vừa về hàng</h2>
+    </div>
+    <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-img">⌨️<span class="prod-badge new">Mới</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info"><div class="prod-brand">Logitech</div><div class="prod-name">MX Keys S Wireless</div><div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span class="rating-cnt">(218)</span></div><div class="prod-footer"><div class="price-box"><span class="price">2.890.000₫</span></div><button class="cart-btn">+ Giỏ</button></div></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🖱️<span class="prod-badge new">Mới</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info"><div class="prod-brand">Razer</div><div class="prod-name">DeathAdder V3 Pro</div><div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><span class="rating-cnt">(304)</span></div><div class="prod-footer"><div class="price-box"><span class="price">3.490.000₫</span><span class="price-old">3.990.000₫</span></div><button class="cart-btn">+ Giỏ</button></div></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">📷<span class="prod-badge hot">Hot</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info"><div class="prod-brand">Sony</div><div class="prod-name">ZV-1F Vlog Camera</div><div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span class="rating-cnt">(129)</span></div><div class="prod-footer"><div class="price-box"><span class="price">9.990.000₫</span></div><button class="cart-btn">+ Giỏ</button></div></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img">🔋<span class="prod-badge new">Mới</span><button class="wish-btn"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="prod-info"><div class="prod-brand">Anker</div><div class="prod-name">PowerBank 24K 140W USB-C</div><div class="prod-rating"><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span class="rating-cnt">(567)</span></div><div class="prod-footer"><div class="price-box"><span class="price">1.490.000₫</span></div><button class="cart-btn">+ Giỏ</button></div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-top">
+    <!-- Cột 1: Brand info -->
+    <div>
+      <a href="#" class="logo footer-logo">Tech<span>Nova</span></a>
+      <p class="footer-desc">Cửa hàng đồ công nghệ chính hãng hàng đầu Việt Nam. Giao hàng toàn quốc, bảo hành chính hãng, đổi trả 30 ngày.</p>
+    </div>
+    <!-- Cột 2, 3, 4: Link list -->
+    <div class="footer-col">
+      <h4>Sản phẩm</h4>
+      <ul><li><a href="#">Laptop</a></li><li><a href="#">Điện thoại</a></li><li><a href="#">Tai nghe</a></li><li><a href="#">Phụ kiện</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <ul><li><a href="#">Tra cứu đơn hàng</a></li><li><a href="#">Chính sách đổi trả</a></li><li><a href="#">Bảo hành</a></li><li><a href="#">Liên hệ</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Công ty</h4>
+      <ul><li><a href="#">Về chúng tôi</a></li><li><a href="#">Tuyển dụng</a></li><li><a href="#">Blog</a></li><li><a href="#">Điều khoản</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TechNova. All rights reserved.</p>
+    <div class="pay-list">
+      <span class="pay-badge">VISA</span>
+      <span class="pay-badge">MOMO</span>
+      <span class="pay-badge">VNPAY</span>
+      <span class="pay-badge">COD</span>
+    </div>
+  </div>
+</footer>
+ 
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+.menu_1{
+    background-color: aqua;
+    list-style: none;
+    display: flex;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.menu_1 li{
+    line-height: 30px;
+    margin-left: 30px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.menu_1 li:hover{
+    color: yellow;
+    font-weight: bold;
+
+}
+
+.menu{
+    background-color: aqua;
+    list-style: none;
+    display: flex;
+    border-radius: 5px;
+    font-style: italic;
+    flex-direction: column;
+padding: 10px;
+width: 200px;
+}
+.menu li{
+    
+    margin: 0;
+    padding: 10px;
+    border-bottom:white solid 1px ;
+    border-radius: 5px;
+    font-style: italic;
+}
+.menu li:hover{
+    color: green;
+    font-weight: bold;
+    font-style: italic;
+}

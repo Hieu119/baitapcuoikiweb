@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liên hệ – TechNova</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080c10;
+      --bg2:     #0e1318;
+      --card:    #111820;
+      --border:  #1e2d3d;
+      --accent:  #00e5ff;
+      --accent2: #ff3d71;
+      --gold:    #f5c842;
+      --text:    #e8f0f7;
+      --muted:   #6a8499;
+      --radius:  12px;
+      --pad-x:   60px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+
+    /* ── NAVBAR (giống các trang khác) ── */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(8,12,16,.85); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px var(--pad-x); }
+    .logo { font-family: 'Space Mono', monospace; font-size: 1.35rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { position: relative; width: 38px; height: 38px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .9rem; cursor: pointer; text-decoration: none; transition: color .2s, background .2s; }
+    .icon-btn:hover { color: var(--accent); background: rgba(0,229,255,.08); }
+    .badge { position: absolute; top: -5px; right: -5px; background: var(--accent2); color: #fff; font-size: .6rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding: 16px var(--pad-x); display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .breadcrumb a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb i { font-size: .6rem; }
+
+    /* ── HERO LIÊN HỆ ── */
+    .contact-hero {
+      padding: 60px var(--pad-x) 40px;
+      position: relative; overflow: hidden;
+    }
+    /* Glow nền trang trí */
+    .contact-hero::before {
+      content: ''; position: absolute; left: 50%; top: 0;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(0,229,255,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-hero-inner { position: relative; z-index: 1; text-align: center; }
+    /* Label nhỏ phía trên tiêu đề */
+    .page-label { display: inline-block; font-size: .72rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; }
+    .page-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: 14px; }
+    .page-sub   { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── LAYOUT: form trái + thông tin phải ── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px; /* Form chiếm phần lớn, info cố định 380px */
+      gap: 28px;
+      padding: 0 var(--pad-x) 72px;
+      align-items: start;
+    }
+
+    /* ── FORM LIÊN HỆ ── */
+    .contact-form-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+    }
+    .form-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 28px; }
+    .form-title span { color: var(--accent); }
+
+    /* Nhóm field: label + input/textarea */
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; /* Xuống dòng, không nằm cùng hàng với input */
+      font-size: .8rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px;
+    }
+    /* Style chung cho input và textarea */
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px;
+      color: var(--text); font-family: 'Syne', sans-serif; font-size: .9rem;
+      outline: none; transition: border-color .2s;
+    }
+    /* Viền sáng khi focus (click vào) */
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    /* resize: vertical = chỉ cho kéo dọc, không cho kéo ngang */
+
+    /* 2 field nằm cùng hàng (họ tên + email) */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Nút gửi */
+    .submit-btn {
+      width: 100%; padding: 14px;
+      background: var(--accent); color: #000;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      border: none; border-radius: 10px; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,229,255,.3); }
+
+    /* Thông báo gửi thành công (ẩn mặc định, JS hiện ra) */
+    .success-msg {
+      display: none; /* Ẩn ban đầu */
+      text-align: center; padding: 28px;
+    }
+    .success-msg i { font-size: 2.5rem; color: var(--accent); margin-bottom: 14px; display: block; }
+    .success-msg h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .success-msg p  { color: var(--muted); font-size: .9rem; }
+
+    /* ── SIDEBAR THÔNG TIN ── */
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Card thông tin liên hệ */
+    .info-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .info-card-title { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
+
+    /* Mỗi dòng thông tin: icon + nội dung */
+    .info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Ô icon tròn */
+    .info-icon {
+      width: 36px; height: 36px; flex-shrink: 0; /* flex-shrink:0 = không bị co lại */
+      background: rgba(0,229,255,.08); border: 1px solid rgba(0,229,255,.15);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: .85rem;
+    }
+    .info-label { font-size: .72rem; color: var(--muted); margin-bottom: 3px; }
+    .info-value { font-size: .9rem; font-weight: 600; }
+    .info-value a { color: var(--text); text-decoration: none; transition: color .2s; }
+    .info-value a:hover { color: var(--accent); }
+
+    /* Giờ làm việc */
+    .hours-list { display: flex; flex-direction: column; gap: 8px; }
+    .hour-row { display: flex; justify-content: space-between; font-size: .85rem; }
+    .hour-row .day   { color: var(--muted); }
+    .hour-row .time  { font-weight: 600; }
+    .hour-row .open  { color: var(--accent); }  /* Đang mở → xanh */
+    .hour-row .close { color: var(--muted); }   /* Đóng → xám */
+
+    /* Mạng xã hội */
+    .social-links { display: flex; gap: 10px; margin-top: 4px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .9rem; text-decoration: none;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    .social-btn:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,255,.08); }
+
+    /* Bản đồ Google Maps nhúng */
+    .map-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .map-wrap iframe { width: 100%; height: 200px; display: block; border: none; filter: grayscale(80%) invert(90%); }
+    /* filter grayscale + invert: làm bản đồ có tone tối hợp với theme */
+
+    /* ── FAQ ── */
+    .faq-section { padding: 0 var(--pad-x) 72px; }
+    .faq-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 24px; }
+    .faq-title span { color: var(--accent); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Mỗi câu hỏi FAQ (accordion) */
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; cursor: pointer; font-weight: 700; font-size: .92rem;
+      transition: background .2s;
+      user-select: none;
+    }
+    .faq-question:hover { background: rgba(0,229,255,.03); }
+    .faq-question i { color: var(--muted); font-size: .75rem; transition: transform .3s; }
+    /* Xoay icon khi FAQ mở */
+    .faq-item.open .faq-question i { transform: rotate(180deg); color: var(--accent); }
+    .faq-item.open .faq-question    { color: var(--accent); }
+
+    /* Nội dung câu trả lời FAQ */
+    .faq-answer {
+      max-height: 0; overflow: hidden; /* Đóng ban đầu */
+      transition: max-height .35s ease, padding .35s;
+      color: var(--muted); font-size: .88rem; line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px; /* Mở → hiện nội dung */
+      padding: 0 22px 18px;
+    }
+
+    /* Thanh cuộn */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* Animation xuất hiện */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Tech<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="products.html">Sản phẩm</a></li>
+      <li><a href="labs.html">Lab thực hành</a></li>
+      <!-- class="active": trang hiện tại -->
+      <li><a href="contact.html" class="active">Liên hệ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="#" class="icon-btn"><i class="fa-regular fa-heart"></i></a>
+      <a href="#" class="icon-btn"><i class="fa-solid fa-bag-shopping"></i><span class="badge">3</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb">
+  <a href="index.html">Trang chủ</a>
+  <i class="fa-solid fa-chevron-right"></i>
+  <span style="color:var(--text)">Liên hệ</span>
+</div>
+
+<!-- ── HERO ── -->
+<div class="contact-hero">
+  <div class="contact-hero-inner">
+    <div class="page-label"><i class="fa-solid fa-headset"></i> Hỗ trợ khách hàng</div>
+    <h1 class="page-title">Chúng tôi luôn<br/><span style="color:var(--accent)">sẵn sàng hỗ trợ</span></h1>
+    <p class="page-sub">Có thắc mắc về sản phẩm? Cần tư vấn? Đội ngũ TechNova luôn sẵn sàng giải đáp mọi câu hỏi của bạn.</p>
+  </div>
+</div>
+
+<!-- ── LAYOUT CHÍNH ── -->
+<div class="contact-layout fade-in">
+
+  <!-- Form liên hệ (cột trái) -->
+  <div class="contact-form-wrap">
+    <h2 class="form-title">Gửi tin nhắn <span>cho chúng tôi</span></h2>
+
+    <!-- Form HTML: onsubmit gọi JS để xử lý, preventDefault ngăn reload trang -->
+    <form id="contact-form" onsubmit="submitForm(event)">
+
+      <!-- 2 field cùng hàng: dùng .form-row (grid 2 cột) -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Họ và tên</label>
+          <!-- for="name" khớp với id="name" → click label sẽ focus vào input -->
+          <input type="text" id="name" placeholder="Nguyễn Văn A" required/>
+          <!-- required: trình duyệt tự kiểm tra không được để trống -->
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="email@example.com" required/>
+          <!-- type="email": trình duyệt tự validate đúng định dạng email -->
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Số điện thoại</label>
+        <input type="tel" id="phone" placeholder="0901 234 567"/>
+        <!-- type="tel": hiển thị bàn phím số trên mobile -->
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Chủ đề</label>
+        <!-- select: dropdown chọn chủ đề -->
+        <select id="subject">
+          <option value="">-- Chọn chủ đề --</option>
+          <option value="product">Tư vấn sản phẩm</option>
+          <option value="order">Tra cứu đơn hàng</option>
+          <option value="warranty">Bảo hành / Đổi trả</option>
+          <option value="payment">Thanh toán</option>
+          <option value="other">Khác</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Nội dung</label>
+        <!-- textarea: ô nhập nhiều dòng | rows: số dòng hiển thị ban đầu -->
+        <textarea id="message" rows="5" placeholder="Mô tả chi tiết vấn đề bạn cần hỗ trợ..." required></textarea>
+      </div>
+
+      <!-- Nút submit -->
+      <button type="submit" class="submit-btn">
+        <i class="fa-solid fa-paper-plane"></i> Gửi tin nhắn
+      </button>
+    </form>
+
+    <!-- Thông báo thành công (ẩn ban đầu, JS hiện ra sau khi submit) -->
+    <div class="success-msg" id="success-msg">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Gửi thành công!</h3>
+      <p>Chúng tôi đã nhận được tin nhắn của bạn.<br/>Sẽ phản hồi trong vòng 24 giờ.</p>
+    </div>
+  </div>
+
+  <!-- Sidebar thông tin (cột phải) -->
+  <div class="contact-info">
+
+    <!-- Card: thông tin liên hệ -->
+    <div class="info-card">
+      <div class="info-card-title">Thông tin liên hệ</div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <div class="info-label">Địa chỉ</div>
+          <div class="info-value">123 Nguyễn Huệ, Q.1<br/>TP. Hồ Chí Minh</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <div class="info-label">Hotline</div>
+          <div class="info-value"><a href="tel:19001234">1900 1234</a></div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value"><a href="mailto:support@technova.vn">support@technova.vn</a></div>
+        </div>
+      </div>
+
+    </div><!-- end .info-card -->
+
+    <!-- Card: Giờ làm việc -->
+    <div class="info-card">
+      <div class="info-card-title">Giờ làm việc</div>
+      <div class="hours-list">
+        <div class="hour-row"><span class="day">Thứ 2 – Thứ 6</span><span class="time open">8:00 – 21:00</span></div>
+        <div class="hour-row"><span class="day">Thứ 7</span><span class="time open">8:00 – 18:00</span></div>
+        <div class="hour-row"><span class="day">Chủ nhật</span><span class="time close">Đóng cửa</span></div>
+      </div>
+    </div>
+
+    <!-- Card: Mạng xã hội -->
+    <div class="info-card">
+      <div class="info-card-title">Theo dõi chúng tôi</div>
+      <div class="social-links">
+        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        <!-- fa-brands: icon thương hiệu (Facebook, Instagram, TikTok...) -->
+        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Bản đồ Google Maps nhúng (iframe) -->
+    <div class="map-wrap">
+      <!-- src: URL embed của Google Maps
+           allowfullscreen: cho phép mở full màn hình
+           loading="lazy": tải bản đồ sau khi trang load xong (tối ưu performance) -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4556490037564!2d106.70201807480695!3d10.77832108937795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4670702e31%3A0xa5777fb3a6bb0a3b!2zTmd1eeG7hW4gSHXhu4csIELhur9uIE5naMOpLCBRdeG6rW4gMSwgVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBWaWV0bmFt!5e0!3m2!1svi!2s!4v1710000000000"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+
+  </div><!-- end .contact-info -->
+
+</div><!-- end .contact-layout -->
+
+<!-- ── FAQ ── -->
+<div class="faq-section fade-in">
+  <h2 class="faq-title">Câu hỏi <span>thường gặp</span></h2>
+  <div class="faq-list">
+
+    <!-- Mỗi FAQ item: click vào câu hỏi → JS toggle class .open → CSS mở/đóng nội dung -->
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        TechNova có giao hàng toàn quốc không?
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        Có! TechNova giao hàng toàn quốc 63 tỉnh thành. Thời gian giao hàng từ 1-3 ngày (nội thành TP.HCM & Hà Nội) và 3-7 ngày (tỉnh khác). Miễn phí giao hàng cho đơn từ 500.000đ.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Chính sách đổi trả như thế nào?
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        TechNova hỗ trợ đổi trả trong vòng 30 ngày kể từ ngày mua. Sản phẩm cần còn nguyên hộp, chưa qua sử dụng. Lỗi do nhà sản xuất được đổi mới 100% trong 7 ngày đầu.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Sản phẩm có bảo hành chính hãng không?
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        100% sản phẩm tại TechNova đều có bảo hành chính hãng. Thời gian bảo hành tùy theo từng hãng, thường từ 12-24 tháng. Chúng tôi hỗ trợ làm thủ tục bảo hành miễn phí.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Có thể thanh toán bằng những hình thức nào?
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        TechNova chấp nhận: Tiền mặt (COD), chuyển khoản ngân hàng, VISA/Mastercard, MoMo, VNPay, ZaloPay. Hỗ trợ trả góp 0% qua thẻ tín dụng cho đơn hàng từ 3 triệu.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── 1. SCROLL ANIMATION ──────────────────────────────────────
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── 2. GỬI FORM ─────────────────────────────────────────────
+  // Xử lý khi người dùng submit form liên hệ
+  function submitForm(e) {
+    e.preventDefault(); // Ngăn trình duyệt reload trang (hành vi mặc định của form)
+
+    const btn = document.querySelector('.submit-btn');
+    // Hiệu ứng loading trên nút
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi...';
+    btn.disabled = true; // Vô hiệu nút để tránh gửi 2 lần
+
+    // Giả lập gửi API sau 1.5 giây (thực tế sẽ dùng fetch() để gọi backend)
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'none'; // Ẩn form
+      document.getElementById('success-msg').style.display = 'block'; // Hiện thông báo
+    }, 1500);
+  }
+
+  // ── 3. ACCORDION FAQ ─────────────────────────────────────────
+  // Click câu hỏi → toggle class .open trên .faq-item
+  function toggleFaq(el) {
+    const item = el.parentElement; // Lấy .faq-item cha của .faq-question
+    const isOpen = item.classList.contains('open');
+
+    // Đóng tất cả FAQ đang mở trước
+    document.querySelectorAll('.faq-item.open').forEach(f => f.classList.remove('open'));
+
+    // Nếu item này chưa mở thì mở ra, đã mở thì thôi (đã đóng ở trên)
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

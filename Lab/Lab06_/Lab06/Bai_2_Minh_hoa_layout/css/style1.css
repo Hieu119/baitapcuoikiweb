@@ -1,0 +1,26 @@
+body{
+    width: 100%;
+    background-color:black;
+}
+.container{
+   overflow: hidden;
+   background: color #333;;
+
+}
+.container a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    transition: .3s ease-in-out;
+}
+.container a:hover{
+    background-color: aqua;
+}
+.container.icon
+{
+    display: none;
+}
